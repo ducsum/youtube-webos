@@ -87,6 +87,10 @@ export function handleLaunch(params) {
   if (typeof contentTarget === 'string') {
     const sameOrigin = sameOriginURL(contentTarget, ytURL.origin);
     if (sameOrigin) {
+      const videoId = sameOrigin.searchParams.get('v');
+      if (videoId?.startsWith('v=')) {
+        sameOrigin.searchParams.set('v', videoId.substring(2));
+      }
       ytURL = sameOrigin;
     } else {
       if (contentTarget.startsWith('v=v=')) contentTarget = contentTarget.substring(2);

@@ -119,6 +119,27 @@ const t = report.check;
       u.href === 'https://www.youtube.com/tv?v=abc&t=5#/watch' && !hasEnv(u),
       u.href
     );
+    u = loadLaunch().launch({
+      contentTarget: 'https://www.youtube.com/tv?v=v=sL60FO1-rfw#/watch'
+    });
+    t(
+      'a same-origin LG AI Search URL trims the duplicated v= prefix from its video ID',
+      u.searchParams.get('v') === 'sL60FO1-rfw' &&
+        u.hash === '#/watch' &&
+        u.href.indexOf('v=v=') === -1,
+      u.href
+    );
+    u = loadLaunch().launch({
+      contentTarget: 'https://www.youtube.com/tv?v=v%3DsL60FO1-rfw&t=5#/watch'
+    });
+    t(
+      'a same-origin URL with an encoded duplicated prefix is normalized too',
+      u.searchParams.get('v') === 'sL60FO1-rfw' &&
+        u.searchParams.get('t') === '5' &&
+        u.hash === '#/watch',
+      u.href
+    );
+
     u = loadLaunch().launch({ contentTarget: 'https://evil.example/tv?v=abc' });
     t(
       'a URL on another origin is not followed: the launch stays on youtube.com',
